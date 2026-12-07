@@ -31,7 +31,7 @@
   $("idade-nao").addEventListener("click", function () { $("idade-nao-msg").hidden = false; });
 
   /* ---------- Configuração ---------- */
-  var total = typeof S.total === "number" ? S.total : 550;
+  var total = typeof S.total === "number" ? S.total : 500;
   var restam = typeof S.restam === "number" ? S.restam : total;
   document.querySelectorAll("[data-total]").forEach(function (el) { el.textContent = total; });
   if (S.instagram) $("link-instagram").href = S.instagram;
@@ -172,7 +172,7 @@
   function sucesso() {
     var n = parseInt(qtd.value, 10);
     var ev = { quantidade: qtd.value, entrega: form.entrega.value, currency: "EUR" };
-    if (typeof S.preco === "number" && !isNaN(n)) ev.value = S.preco * n;
+    if (typeof S.preco === "number" && !isNaN(n)) ev.value = Math.round(S.preco * n * 100) / 100;
     A.evento("generate_lead", ev);
     form.hidden = true;
     var s = $("sucesso");

@@ -30,7 +30,7 @@ env:
   SMTP_ENCRYPTION: ssl
   SMTP_USER: geral@istonaoeumvinho.pt
   MAIL_TO: geral@istonaoeumvinho.pt
-  PRECO: "99"
+  PRECO: "19.99"
 
   # --- Manutenção: "1" = site fechado com palavra-passe (segredo "site-password"); "0" = site aberto ---
   MANUTENCAO: "1"

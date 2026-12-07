@@ -4,13 +4,13 @@
 */
 window.SITE = {
   // Preço por garrafa em euros (ex.: 99 ou 24.5). Com null aparece "Preço em breve".
-  preco: 99,
+  preco: 19.99,
 
   // Garrafas que restam. Com 0, o formulário desaparece e aparece "Acabou mesmo."
-  restam: 549,
+  restam: 499,
 
   // Total da edição.
-  total: 550,
+  total: 500,
 
   // Para onde o formulário envia (script PHP que manda os emails por SMTP).
   formEndpoint: "api/encomenda.php",

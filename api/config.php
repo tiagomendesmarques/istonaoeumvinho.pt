@@ -35,7 +35,7 @@ return [
     'guardar_csv' => $env('GUARDAR_CSV', '0') === '1',
 
     // Preço por garrafa (só para o resumo do email). Deixar igual ao config.js.
-    'preco' => $env('PRECO', '99'),
+    'preco' => $env('PRECO', '19.99'),
 
     // Domínios autorizados (além do próprio domínio onde o site está a correr)
     'origens' => $lista($env('ALLOWED_ORIGINS', 'https://istonaoeumvinho.pt,https://www.istonaoeumvinho.pt')),
