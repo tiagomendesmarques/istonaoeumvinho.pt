@@ -36,7 +36,7 @@ env:
   SHEET_ID: 17xN7vK_QLWmXz8tHV_TB9LbTNpUMiZeWlbLgQRhmraU
 
   # --- Manutenção: "1" = site fechado com palavra-passe (segredo "site-password"); "0" = site aberto ---
-  MANUTENCAO: "1"
+  MANUTENCAO: "0"
 
 jobs:
   deploy:
