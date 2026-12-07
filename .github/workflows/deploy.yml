@@ -32,6 +32,9 @@ env:
   MAIL_TO: geral@istonaoeumvinho.pt
   PRECO: "19.99"
 
+  # --- Google Sheets das encomendas (partilhado como Editor com o RUNTIME_SA) ---
+  SHEET_ID: 17xN7vK_QLWmXz8tHV_TB9LbTNpUMiZeWlbLgQRhmraU
+
   # --- Manutenção: "1" = site fechado com palavra-passe (segredo "site-password"); "0" = site aberto ---
   MANUTENCAO: "1"
 
@@ -79,6 +82,7 @@ jobs:
             SMTP_USER=${{ env.SMTP_USER }}
             MAIL_TO=${{ env.MAIL_TO }}
             PRECO=${{ env.PRECO }}
+            SHEET_ID=${{ env.SHEET_ID }}
             MANUTENCAO=${{ env.MANUTENCAO }}
           secrets: |
             SMTP_PASSWORD=smtp-password:latest

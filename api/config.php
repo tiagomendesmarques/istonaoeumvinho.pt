@@ -37,6 +37,11 @@ return [
     // Preço por garrafa (só para o resumo do email). Deixar igual ao config.js.
     'preco' => $env('PRECO', '19.99'),
 
+    // Google Sheets onde cada encomenda fica registada (vazio = desligado).
+    // A folha tem de estar partilhada como Editor com a conta de serviço do Cloud Run.
+    'sheet_id'  => $env('SHEET_ID', ''),
+    'sheet_aba' => $env('SHEET_ABA', 'Encomendas'),
+
     // Domínios autorizados (além do próprio domínio onde o site está a correr)
     'origens' => $lista($env('ALLOWED_ORIGINS', 'https://istonaoeumvinho.pt,https://www.istonaoeumvinho.pt')),
 ];

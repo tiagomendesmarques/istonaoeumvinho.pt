@@ -9,8 +9,10 @@ declare(strict_types=1);
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 
+date_default_timezone_set('Europe/Lisbon');
 $cfg = require __DIR__ . '/config.php';
 require __DIR__ . '/smtp.php';
+require __DIR__ . '/sheets.php';
 
 function responder(int $status, array $dados): void {
     http_response_code($status);
@@ -140,6 +142,28 @@ try {
 }
 
 guardarCsv($cfg, $linhas, 'novo');
+
+// Registo no Google Sheets (uma falha aqui não estraga a encomenda: o email já seguiu)
+if ($cfg['sheet_id'] !== '') {
+    try {
+        sheets_acrescentar($cfg['sheet_id'], $cfg['sheet_aba'], [
+            sheets_data(new DateTimeImmutable('now')),   // Data
+            $ref,                                         // Ref.
+            $d['nome'],
+            $d['email'],
+            $d['telemovel'],
+            $n ?? $d['quantidade'],                       // Garrafas (número, ou "Mais de 12 (empresas)")
+            $d['entrega'],
+            $d['morada'],
+            $d['mensagem'],
+            ($preco !== null && $n !== null) ? round($preco * $n, 2) : 'A combinar',   // Total sem envio
+            'Nova',                                       // Estado
+            '',                                           // Notas
+        ]);
+    } catch (Throwable $ex) {
+        error_log('[encomenda/sheets] ' . $ex->getMessage());
+    }
+}
 
 // 2) Confirmação para o cliente (falha aqui não estraga a encomenda)
 if (!empty($cfg['confirmacao_cliente'])) {
