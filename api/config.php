@@ -37,6 +37,9 @@ return [
     // Preço por garrafa (só para o resumo do email). Deixar igual ao config.js.
     'preco' => $env('PRECO', '19.99'),
 
+    // IBAN para a transferência (aparece no email de confirmação ao cliente)
+    'iban' => $env('IBAN', 'PT50356000019001852788132'),
+
     // Google Sheets onde cada encomenda fica registada (vazio = desligado).
     // A folha tem de estar partilhada como Editor com a conta de serviço do Cloud Run.
     'sheet_id'  => $env('SHEET_ID', ''),

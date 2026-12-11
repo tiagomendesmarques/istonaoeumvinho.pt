@@ -22,12 +22,12 @@ function sheets_data(DateTimeInterface $dt): float {
 }
 
 /**
- * Escreve $linha na primeira linha vazia da aba (colunas A:L).
+ * Escreve $linha na primeira linha vazia da aba (colunas A:K).
  * valueInputOption=RAW: o texto fica como texto (um nome a começar por "=" não vira fórmula).
  */
 function sheets_acrescentar(string $sheetId, string $aba, array $linha): void {
     $url = 'https://sheets.googleapis.com/v4/spreadsheets/' . rawurlencode($sheetId)
-        . '/values/' . rawurlencode($aba . '!A:L') . ':append?valueInputOption=RAW&insertDataOption=OVERWRITE';
+        . '/values/' . rawurlencode($aba . '!A:K') . ':append?valueInputOption=RAW&insertDataOption=OVERWRITE';
     $ctx = stream_context_create(['http' => [
         'method'        => 'POST',
         'header'        => "Authorization: Bearer " . sheets_token() . "\r\nContent-Type: application/json\r\n",

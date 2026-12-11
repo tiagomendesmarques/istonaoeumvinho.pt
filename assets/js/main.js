@@ -113,7 +113,7 @@
     var n = parseInt(qtd.value, 10);
     if (typeof S.preco === "number" && !isNaN(n)) {
       el.hidden = false;
-      el.textContent = "Total: " + eur(S.preco * n) + (envio() ? " + envio" : "");
+      el.textContent = "Total: " + eur(S.preco * n) + (envio() ? " + portes" : "");
     } else {
       el.hidden = true;
     }
@@ -121,6 +121,7 @@
   function atualizarEntrega() {
     campoMorada.hidden = !envio();
     $("info-recolha").hidden = envio();
+    $("info-portes").hidden = !envio();
     form.morada.required = envio();
     atualizarTotal();
   }
@@ -174,6 +175,11 @@
     var ev = { quantidade: qtd.value, entrega: form.entrega.value, currency: "EUR" };
     if (typeof S.preco === "number" && !isNaN(n)) ev.value = Math.round(S.preco * n * 100) / 100;
     A.evento("generate_lead", ev);
+    var para = form.email.value.trim();
+    $("sucesso-txt").textContent = isNaN(n)
+      ? "Recebemos o teu pedido e enviámos o resumo para " + para + ". Entramos em contacto em até 2 dias úteis para combinar o valor, o pagamento e a entrega."
+      : "Recebemos o teu pedido. Os dados de pagamento (IBAN e valor) foram enviados para o teu email, " + para + "."
+        + (envio() ? " O valor dos portes segue por email em até 2 dias úteis." : "");
     form.hidden = true;
     var s = $("sucesso");
     s.hidden = false;

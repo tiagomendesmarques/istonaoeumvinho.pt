@@ -126,7 +126,7 @@
       <div class="encomenda-intro">
         <h2>Encomendar</h2>
         <p class="preco" id="preco">Preço em breve</p>
-        <p class="encomenda-txt" id="encomenda-txt">Deixa os teus dados. Respondemos em 24 horas com a confirmação, o pagamento e a entrega. Para empresas, indica a quantidade e falamos.</p>
+        <p class="encomenda-txt" id="encomenda-txt">Deixa os teus dados e recebes logo por email o resumo e os dados de pagamento. Para empresas, indica a quantidade e falamos.</p>
       </div>
 
       <form class="form" id="form" novalidate>
@@ -172,16 +172,16 @@
           <span class="err"></span>
         </label>
 
+        <div class="recolha full" id="info-portes">
+          <p class="recolha-titulo">Portes de envio</p>
+          <p>Os portes dependem da morada e do número de garrafas. Calculamos o valor e enviamos-to por email em até 2 dias úteis, antes de pagares.</p>
+        </div>
+
         <div class="recolha full" id="info-recolha" hidden>
           <p class="recolha-titulo">Onde levantar</p>
           <p>marcAsério<br>R. Fernando Namora 4, 6º D<br>2675-487 Odivelas</p>
           <p>Dias úteis, das 9h às 12h e das 14h às 18h<br><a href="tel:+351969420907">969 420 907</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=R.+Fernando+Namora+4,+2675-487+Odivelas" target="_blank" rel="noopener">Ver no mapa</a></p>
         </div>
-
-        <label class="field full">É para oferecer? (opcional)
-          <input type="text" name="mensagem" placeholder="Mensagem para o cartão" maxlength="200">
-          <span class="err"></span>
-        </label>
 
         <p class="full total" id="total-encomenda" hidden></p>
 
@@ -198,7 +198,7 @@
 
       <div class="sucesso" id="sucesso" tabindex="-1" hidden>
         <p class="sucesso-big">Recebido.</p>
-        <p>Recebemos o teu pedido e enviámos-te um email com o resumo. Respondemos até amanhã com o pagamento e a entrega.</p>
+        <p id="sucesso-txt">Recebemos o teu pedido e enviámos-te um email com o resumo e os dados de pagamento.</p>
         <p>Obrigado por entrares nesta brincadeira.</p>
       </div>
     </div>

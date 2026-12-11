@@ -44,6 +44,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Verificar a sintaxe do PHP
+        run: for f in api/*.php *.php; do [ -f "$f" ] && php -l "$f"; done
+
       - name: Autenticar na Google Cloud
         uses: google-github-actions/auth@v2
         with:
