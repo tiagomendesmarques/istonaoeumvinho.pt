@@ -7,7 +7,7 @@ window.SITE = {
   preco: 19.99,
 
   // Garrafas que restam. Com 0, o formulário desaparece e aparece "Acabou mesmo."
-  restam: 450,
+  restam: 405,
 
   // Total da edição.
   total: 500,
